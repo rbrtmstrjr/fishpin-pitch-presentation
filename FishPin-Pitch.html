@@ -28,7 +28,7 @@
       <ul class="cover-meta" data-rise><li>Robert S. Maestro Jr.</li><li>Mansalay, Oriental Mindoro</li><li>Digital Agriculture</li></ul>
     </div>
   </div>
-  <aside class="notes">Magandang umaga po sa ating mga judges. I'm Robert Maestro Jr., taga-Mansalay, Oriental Mindoro, and this is FishPin, a marine navigation app para sa ating local Filipino fishermen.</aside>
+  <aside class="notes">Magandang umaga po sa ating mga judges. I'm Robert Maestro Jr., from Mansalay, Oriental Mindoro, and this is FishPin, a marine navigation app built for our local Filipino fishermen.</aside>
 </section>
 
 <!-- ===== Main flow (the provincial deck's story, national data, the current design):
@@ -36,7 +36,7 @@
      CSS holds each slide's finished frame; only the details animate. Every figure is bound to deck-data.js. ===== -->
 
 <!-- 02 the founder: the provincial deck's slide 2 layout, in today's navy and amber -->
-<section id="founder" class="contour" data-time="12">
+<section id="founder" class="contour" data-time="17">
   <img class="fd-photo" src="assets/pitch/founder-main.jpg" alt="Robert on a banca at sea with a fresh catch">
   <img class="fd-inset one" src="assets/pitch/founder-catch.jpg" alt="Two fresh catches on the banca" data-rise data-at="0.9">
   <img class="fd-inset two" src="assets/pitch/founder-sea.jpg" alt="A catch held up at sea" data-rise data-at="1.1">
@@ -49,7 +49,7 @@
     <p class="fd-row" data-rise><i data-icon="map-pin"></i>Mansalay, Oriental Mindoro</p>
     <p class="fd-line" data-rise>I grew up helping Papa at sea, with only landmarks to guide us. FishPin is my small way of giving back to our fishermen.</p>
   </div>
-  <aside class="notes">Anak po ako ng mangingisda. Since I was young, sumasama na ako kay Papa sa laot, with only landmarks as our guide. FishPin is my small way of giving back sa kapwa ko mangingisda.</aside>
+  <aside class="notes">I'm proud to say na anak po ako ng mangingisda. Since I was 7 years old, sumasama na ako kay Papa sa laot para maghanapbuhay. At ako po ang nag-develop ng FishPin bilang tulong sa ating local na mga mangingisda.</aside>
 </section>
 <!-- 02 the problems: five cards from Robert's footage; each click reveals the next one while he names it -->
 <section id="problems" class="contour" data-time="32">
@@ -81,10 +81,15 @@
       <div class="pg-cap"><p class="pg-num num">05<i></i></p><h3>Hard to call<br>for help</h3></div>
     </div>
   </div>
-  <aside class="notes">For our fishermen, every trip is a gamble. (click) First, mahirap basahin ang weather. Walang forecast sa laot, kaya bigla na lang sumasama ang panahon. (click) Second, mahirap tandaan ang good fishing spots, kasi nasa isip lang namin. (click) Third, mahirap mag-navigate kapag madilim. (click) Fourth, mahirap i-identify ang huli, kaya nababarat ang benta. (click) And lastly, kapag walang signal, wala kaming matawagan for help.</aside>
+  <aside class="notes">For our fishermen, every trip is a gamble.<br>
+(click) First, mahirap malaman ang weather sa laot, kaya delikado pag bigla na lang sumama ang panahon.<br>
+(click) Second, mahirap hanapin ang eksaktong fishing spots na subok na ng mga mangingisda.<br>
+(click) Third, mahirap mag-navigate kapag madilim.<br>
+(click) Fourth, mahirap i-identify ang huli, kaya minsan nababarat ang benta.<br>
+(click) And lastly, kapag nasiraan ka sa laot, napakahirap humingi ng tulong.</aside>
 </section>
 
-<!-- 07 in our barangay: about 103 fishermen, 10 own a GPS, and a GPS costs PHP 8,000-30,000 -->
+<!-- 04 in our barangay: 100+ fishermen, 10% own a GPS (103 and 10 in deck-data), and a GPS costs PHP 8,000-30,000 -->
 <section id="problem" class="photo" data-time="18">
   <img class="bg" src="assets/pitch/still-beach.jpg" alt="Bancas pulled up on the beach in Mansalay">
   <div class="shade shade-left"></div>
@@ -92,11 +97,11 @@
     <p class="v-eyebrow" data-rise>In our barangay</p>
     <div class="p-nums">
       <div class="p-col" data-rise>
-        <div class="p-row"><span class="v-mono p-about">about</span><span class="p-big num" data-k="market.barangayFishermen" data-f="int" data-count data-count-dur="1.1"></span></div>
+        <div class="p-row"><span class="p-big num" data-k="market.barangayFishermen" data-f="plus" data-count data-count-dur="1.1"></span></div>
         <span class="v-mono p-lbl">fishermen</span>
       </div>
       <div class="p-col" data-rise data-at="1.0">
-        <span class="p-big amber num" data-k="market.barangayGps" data-f="int" data-count data-from="103" data-count-at="1.0" data-count-dur="1.1"></span>
+        <span class="p-big amber num" data-k="market.barangayGpsPct" data-f="pct0" data-count data-from="100" data-count-at="1.0" data-count-dur="1.1"></span>
         <span class="v-mono p-lbl">own a GPS</span>
       </div>
     </div>
@@ -107,7 +112,7 @@
     <p class="p-tail" data-rise data-at="2.6"><span class="v-pill sm">depends on the brand</span><span class="v-mono">Out of reach for most small fishers.</span></p>
   </div>
   <img class="p-garmin" src="assets/pitch/gps-handheld.svg" alt="A handheld marine GPS" data-rise data-at="0.6">
-  <aside class="notes">Sa barangay po namin, there are about 103 fishermen, pero sampu lang ang may GPS. A marine GPS costs 8,000 to 30,000 pesos depending on the brand, kaya karamihan sa small fishermen, hindi ito afford.</aside>
+  <aside class="notes">Sa barangay po namin, there are more than 100 fishermen, pero 10 percent lang ang may GPS. A marine GPS costs 8,000 to 30,000 pesos depending on the brand, kaya karamihan sa small fishermen, hindi ito afford.</aside>
 </section>
 
 
@@ -145,7 +150,7 @@
 </section>
 
 <!-- 05 the solution: one app for the whole trip; the website's three phones -->
-<section id="solution" class="contour" data-time="16">
+<section id="solution" class="contour" data-time="12">
   <div class="so-glow" data-bleed aria-hidden="true"></div>
   <div class="so-copy">
     <p class="v-eyebrow" data-rise>Our solution</p>
@@ -154,7 +159,7 @@
     <p class="so-tag"><span class="ft-tag off" data-pop data-at="0.7">Chart and GPS: no signal needed</span></p>
   </div>
   <img class="so-phones" src="assets/pitch/hero-phones.webp" alt="FishPin on three phones: the home screen with a fishing score of 90, the offline sea chart, and navigation 4.6 nautical miles to a saved spot" data-rise data-at="0.25">
-  <aside class="notes">Kaya po namin binuo ang FishPin: one app for every trip. Ginagawa nitong marine navigator ang Android phone na hawak na nila, and the chart and GPS work kahit walang signal. Hindi na nila kailangan ng mamahaling GPS.</aside>
+  <aside class="notes">Kaya ko po binuo ang FishPin: isang app na magagamit ng mangingisda araw-araw. Gumagana po ito at kayang mag-navigate kahit walang signal.</aside>
 </section>
 
 <!-- 06 the trip, 1 of 3: before you sail -->
@@ -176,7 +181,7 @@
       <p class="ft-tags"><span class="ft-tag off" data-pop data-at="1.2">No signal needed</span></p>
     </div>
   </div>
-  <aside class="notes">Before pumalaot, makikita na nila ang weather, ang fishing score, at ang best time to fish, basta may data. Pagdating sa laot, the sea chart with depths, GPS and compass work kahit walang signal.</aside>
+  <aside class="notes">Bago pumalaot, makikita na nila ang weather, ang fishing score, at ang best time to fish, basta may data. Pagdating sa laot, the sea chart with depths, GPS and compass work kahit walang signal.</aside>
 </section>
 
 <!-- 07 the trip, 2 of 3: at sea -->
@@ -198,11 +203,11 @@
       <p class="ft-tags"><span class="ft-tag off" data-pop data-at="1.2">Spots: no signal</span><span class="ft-tag on" data-pop data-at="1.35">Fish ID: needs data</span></p>
     </div>
   </div>
-  <aside class="notes">While at sea, nire-record ang buong trip kahit naka-off ang screen, para mabalikan nila ito. They can save their fishing spots, and AI fish ID helps identify the catch, basta may data.</aside>
+  <aside class="notes">While at sea, kaya mong i-record ang iyong ruta para mabalikan ito kung kailangan. They can save their fishing spots, and AI fish ID helps identify the catch, basta may data.</aside>
 </section>
 
 <!-- 08 the trip, 3 of 3: coming home -->
-<section id="feat-safe" class="contour" data-time="16">
+<section id="feat-safe" class="contour" data-time="15">
   <div class="fs-glow" data-bleed aria-hidden="true"></div>
   <img class="fs-shot" src="assets/pitch/feature-safe.webp" alt="FishPin's SOS screen with emergency contacts, and the anchor alarm: dragging, 186 m from anchor" data-rise data-at="0.2">
   <div class="fs-col">
@@ -219,7 +224,7 @@
       <p class="ft-tags"><span class="ft-tag on" data-pop data-at="1.6">Needs cell signal, not data</span></p>
     </div>
   </div>
-  <aside class="notes">Para ligtas umuwi, the anchor alarm rings kahit naka-silent kapag naanod ang bangka. Sa emergency, SOS sends their exact location to up to five contacts via text. Signal lang ang kailangan, hindi data.</aside>
+  <aside class="notes">Para ligtas umuwi, the anchor alarm rings kahit naka-silent kapag naanod ang bangka. Sa emergency, SOS sends their exact location to up to five contacts via text. Cellular signal lang ang kailangan, hindi data.</aside>
 </section>
 
 
@@ -249,14 +254,14 @@
   <div class="cp-head">
     <p class="v-eyebrow" data-rise>Competition</p>
     <h2 class="cp-title" data-rise>Made for Filipino fishermen.</h2>
-    <p class="cp-sub v-mono" data-rise>Five-year cost to the fisherman, published prices</p>
+    <p class="cp-sub v-mono" data-rise>What a fisherman pays, from published prices</p>
   </div>
   <div class="cp-bars" id="cpBars"></div>
-  <aside class="notes">Over five years, Navionics costs 16,250 pesos, Fishbrain 21,000, and a Garmin plotter 8,000 to 30,000. FishPin is only 599 pesos, a one-time payment after a 7-day free trial, and talagang ginawa para sa Filipino fishermen.</aside>
+  <aside class="notes">Navionics is around 271 pesos a month and Fishbrain 350 a month, both billed yearly, while a Garmin plotter costs 8,000 to 30,000 pesos. FishPin is only 599 pesos, a one-time payment after a 7-day free trial, and talagang ginawa para sa Filipino fishermen.</aside>
 </section>
 
 <!-- 13 business model: try it, pay once, keep it for life -->
-<section id="business" class="contour" data-time="16">
+<section id="business" class="contour" data-time="17">
   <img class="bgphoto" src="assets/pitch/bg-catch.jpg" alt="" aria-hidden="true">
   <p class="b-eyebrow v-eyebrow" data-rise>Business model</p>
   <h2 class="b-title" data-rise>Simple.</h2>
@@ -283,7 +288,7 @@
     <span class="stamp" data-pop data-at="2.1">No subscription</span>
     <p class="b-line" data-rise data-at="2.3">Pay once. <span class="amber">Keep it for life.</span></p>
   </div>
-  <aside class="notes">Simple lang po ang business model. They try it sa laot for seven days. Kapag nagustuhan nila, isang bayad lang na 599 pesos for Lifetime, via GCash, Maya, or load. No subscription: bayad once, sa kanila na habambuhay.</aside>
+  <aside class="notes">Simple lang po ang business model. They try it sa laot for seven days. Kapag nagustuhan nila, pwede nilang bilhin ng isang bayad lang na 599 pesos for Lifetime, via GCash, Maya, or load. No subscription: bayad once, sa kanila na habambuhay.</aside>
 </section>
 <!-- 14 go-to-market: reach fishers where they are -->
 <section id="gtm" class="contour" data-time="18">
@@ -342,7 +347,7 @@
   <aside class="notes">Our total investment po is 566,855 pesos: 80,000 from the provincial grant, 150,000 regional, 300,000 national, and 36,855 ang aming counterpart. In year one, target namin ang 2,000 licenses. Babalik ang puhunan in seven months, with a 162.6 percent ROI.</aside>
 </section>
 <!-- 15 coordination: NAMRIA for an accurate nautical map, BFAR to reach small fishermen (in progress) -->
-<section id="coord" class="contour" data-time="14">
+<section id="coord" class="contour" data-time="13">
   <div class="co-glow" data-bleed aria-hidden="true"></div>
   <img class="co-phone" src="assets/pitch/phone-map.png" alt="FishPin's nautical chart with depths and saved spots" data-rise data-at="0.3">
   <div class="co-copy">
@@ -374,7 +379,7 @@
     <h2 class="cta-line">Sama-sama nating itaas<br>ang antas ng pangingisda sa Pilipinas.</h2>
     <p class="cta-en">Together, let's raise the level of fishing in the Philippines.</p>
   </div>
-  <aside class="notes">Para sa bawat Pilipinong mangingisda, sama-sama po nating itaas ang antas ng pangingisda sa Pilipinas. Maraming salamat po, and I'm happy to answer your questions.</aside>
+  <aside class="notes">Para sa bawat Pilipinong mangingisda, ako po si Robert ng FishPin, at sama-sama po nating itaas ang antas ng pangingisda sa Pilipinas. Maraming salamat po.</aside>
 </section>
 
 

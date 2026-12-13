@@ -48,6 +48,8 @@
     phpM: v => 'PHP ' + nf(v) + 'M',
     pct: v => nf(v, 2) + '%',
     pct1: v => nf(v, 1) + '%',
+    pct0: v => nf(v) + '%',
+    plus: v => (v >= 100 ? nf(Math.floor(v / 100) * 100) : nf(v)) + '+',   // 103 shows as 100+
     share: v => nf(v * 100) + '%',
     yrs: v => nf(v, 2) + ' yrs',
     million: v => nf(v / 1e6, 1) + ' million',
@@ -59,7 +61,7 @@
     pesoM: v => '\u20B1' + nf(v) + 'M',
     drop: v => '\u2212' + nf(v, 1) + '%',
   };
-  const WHOLE = new Set(['int', 'php', 'phpM', 'peso']);
+  const WHOLE = new Set(['int', 'php', 'phpM', 'peso', 'pct0', 'plus']);
   const format = (el, v) => {
     if (el.dataset.f && !FORMAT[el.dataset.f]) console.error('deck: unknown format "' + el.dataset.f + '" on ' + el.dataset.k);
     return (FORMAT[el.dataset.f] || FORMAT.text)(v);
@@ -189,21 +191,16 @@
 
   /* 17 competitors: five-year cost to the fisherman; the alternatives grow long, FishPin arrives last and tiny */
   RENDER.push(function competitorBars() {
+    // each product at the price a fisherman sees: per month for the subscriptions (their published yearly
+    // price / 12, billed yearly), one-time for the plotter and FishPin
     const box = $('#cpBars');
     if (!box) return;
     const peso = v => '\u20B1' + nf(v);
-    const top = Math.max(...DECK.competitors.map(c => c.max || c.fiveYear));
     const rows = DECK.competitors.map(c => c.min
-      ? { name: c.name, logo: c.logo, sub: c.model, lo: c.min, hi: c.max, val: `${peso(c.min)}–${nf(c.max)}` }
-      : { name: c.name, logo: c.logo, sub: c.model, lo: c.fiveYear, val: peso(c.fiveYear) });
-    rows.push({ us: true, name: 'FishPin', logo: 'assets/pitch/play-icon.png', sub: `Pay once, after a ${DECK.trialDays}-day free trial`, lo: DECK.price, val: `${peso(DECK.price)} once` });
-    box.innerHTML = rows.map((r, i) => {
-      const at = (0.5 + i * 0.35).toFixed(2);
-      const bar = r.hi
-        ? `<i class="range" style="width:${(r.hi / top) * 100}%" data-grow data-grow-at="${at}"></i><i style="width:${(r.lo / top) * 100}%" data-grow data-grow-at="${at}"></i>`
-        : `<i style="width:${(r.lo / top) * 100}%" data-grow data-grow-at="${at}"></i>`;
-      return `<div class="cp-row${r.us ? ' us' : ''}" data-rise data-at="${(0.4 + i * 0.35).toFixed(2)}"><div class="cp-who"><img class="cp-logo" src="${r.logo}" alt="${r.name} logo"><p class="cp-name"><b>${r.name}</b><span>${r.sub}</span></p></div><div class="cp-track">${bar}</div><p class="cp-val num">${r.val}</p></div>`;
-    }).join('');
+      ? { name: c.name, logo: c.logo, sub: c.builtFor, val: `${peso(c.min)}–${nf(c.max)}`, unit: 'one-time, hardware' }
+      : { name: c.name, logo: c.logo, sub: c.builtFor, val: peso(Math.round(c.perYear / 12)), unit: `a month, billed yearly (${peso(c.perYear)})` });
+    rows.push({ us: true, name: 'FishPin', logo: 'assets/pitch/play-icon.png', sub: 'Filipino municipal fishermen', val: peso(DECK.price), unit: `one-time, after a ${DECK.trialDays}-day free trial` });
+    box.innerHTML = rows.map((r, i) => `<div class="cp-row${r.us ? ' us' : ''}" data-rise data-at="${(0.4 + i * 0.35).toFixed(2)}"><div class="cp-who"><img class="cp-logo" src="${r.logo}" alt="${r.name} logo"><p class="cp-name"><b>${r.name}</b><span>${r.sub}</span></p></div><p class="cp-price"><b class="num">${r.val}</b><span>${r.unit}</span></p></div>`).join('');
   });
 
   /* 02 the founder: the photo fades up and settles (the provincial deck's slide 2 entrance) */

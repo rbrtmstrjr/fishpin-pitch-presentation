@@ -83,6 +83,7 @@
       somM: 3,
       barangayFishermen: 103,
       barangayGps: 10,
+      barangayGpsPct: 10,        // shown on slide 4: 10 of 103 own a GPS
       barangayMemory: 93,
       plotterMin: 8000,
       plotterMax: 30000,
@@ -184,6 +185,7 @@
       'market.smartphoneShare': 'BMC Customer Segments (assumption)',
       'market.barangayFishermen': 'BMC Value Proposition; NBMC 1',
       'market.barangayGps': 'BMC Value Proposition; NBMC 1',
+      'market.barangayGpsPct': 'market.barangayGps / market.barangayFishermen, rounded',
       'market.plotterMin': 'BMC Value Proposition',
       'market.plotterMax': 'BMC Value Proposition',
       'market.povertyPct': 'PSA 2023 fisherfolk poverty incidence (provincial deck)',
@@ -253,6 +255,7 @@
     eq('market.samM', m.samM, Math.round(m.sector * p * m.smartphoneShare / 1e6));
     eq('market.somM', m.somM, Math.round(m.somUsers * p / 1e6));
     eq('market.barangayMemory', m.barangayMemory, m.barangayFishermen - m.barangayGps);
+    eq('market.barangayGpsPct', m.barangayGpsPct, Math.round((m.barangayGps / m.barangayFishermen) * 100));
     eq('market.catchDropPct', m.catchDropPct, round((1 - m.catch2024 / m.catch2023) * 100, 1));
     eq('product species split', DECK.product.saltwater + DECK.product.freshwater, DECK.product.species);
 

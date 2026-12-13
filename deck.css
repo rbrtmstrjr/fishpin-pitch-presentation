@@ -303,7 +303,12 @@ html, body { margin: 0; background: var(--navy-deep); }
 .cp-title { margin-top: 16px; font: 800 84px/1.05 var(--words); letter-spacing: -1px; color: #fff; }
 .cp-sub { margin-top: 12px; font-size: 28px; }
 .cp-bars { position: absolute; left: 140px; right: 140px; top: 380px; display: flex; flex-direction: column; gap: 22px; }
-.cp-row { display: grid; grid-template-columns: 420px 1fr 330px; align-items: center; column-gap: 28px; padding: 14px 22px; border-radius: 20px; border: 2px solid transparent; }
+.cp-row { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 28px; padding: 16px 26px; border-radius: 20px; border: 2px solid transparent; }
+.cp-row:not(.us) { background: rgba(234, 242, 255, .05); }
+.cp-price { text-align: right; }
+.cp-price b { display: block; font: 600 52px/1 var(--nums); color: #fff; white-space: nowrap; }
+.cp-price span { display: block; margin-top: 8px; font: 500 28px/1.2 var(--nums); color: var(--mist-2); }
+.cp-row.us .cp-price b { color: var(--amber); }
 .cp-row.us { border-color: var(--amber); background: rgba(255, 200, 87, .07); }
 /* each product's app icon beside its name (competitor logos come only from assets/pitch/logos) */
 .cp-who { display: grid; grid-template-columns: 72px 1fr; column-gap: 20px; align-items: center; }

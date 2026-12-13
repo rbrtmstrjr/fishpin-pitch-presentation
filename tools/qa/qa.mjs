@@ -56,12 +56,17 @@ const WAIT = {};
 
 /* Slide facts that must hold once the slide has settled. Each returns '' or an error. */
 const CHECKS = {
-  problem: () => document.querySelector('#problem [data-k="market.barangayGps"]').textContent.trim() === String(DECK.market.barangayGps) ? '' : 'GPS count did not land on the data value',
+  problem: () => {
+    const pct = document.querySelector('#problem [data-k="market.barangayGpsPct"]')?.textContent.trim();
+    const fishers = document.querySelector('#problem [data-k="market.barangayFishermen"]')?.textContent.trim();
+    if (pct !== DECK.market.barangayGpsPct + '%') return `GPS share shows "${pct}", expected ${DECK.market.barangayGpsPct}%`;
+    return fishers === '100+' ? '' : `fishermen show "${fishers}", expected 100+`;
+  },
   'demo-catch': () => document.querySelectorAll('#fishChips span').length === 8 ? '' : 'fish name chips are not filled',
   business: () => document.querySelectorAll('#trialDays span').length === DECK.trialDays ? '' : 'trial days do not match DECK.trialDays',
   gtm: () => document.querySelectorAll('#gtmTowns .town').length === DECK.gtm.towns.length && document.querySelectorAll('#gtmTally i').length === DECK.gtm.coopSessions ? '' : 'towns or session marks do not match DECK.gtm',
   problems: () => document.querySelectorAll('#problems .pg-card.fragment').length === 5 ? '' : 'expected 5 click-step cards',
-  competitors: () => document.querySelectorAll('#cpBars .cp-row').length === DECK.competitors.length + 1 ? '' : 'competitor bars do not match DECK.competitors plus FishPin',
+  competitors: () => document.querySelectorAll('#cpBars .cp-row').length === DECK.competitors.length + 1 ? '' : 'competitor rows do not match DECK.competitors plus FishPin',
   financials: () => document.querySelectorAll('#financials .f-bar .seg').length === 4 && document.querySelectorAll('#finRamp i').length === DECK.fin.ramp.length ? '' : 'funding bar needs 4 segments and the ramp 12 months',
 };
 
