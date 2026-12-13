@@ -269,7 +269,7 @@
   ANIM.close = (s, t) => {
     t.fromTo($('.cta-media', s), { opacity: 0 }, { opacity: 1, duration: 1.0, ease: 'power1.out', clearProps: 'opacity' }, 0);
     t.fromTo($('.cta-line', s), { opacity: 0, y: 18, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.87, ease: 'power3.out', clearProps: 'opacity,transform,filter' }, 0.4);
-    t.fromTo($('.cta-en', s), { opacity: 0 }, { opacity: 1, duration: 0.73, ease: 'power3.out', clearProps: 'opacity' }, 1.13);
+    t.fromTo($('.cta-hl', s), { backgroundSize: '0% 58%' }, { backgroundSize: '100% 58%', duration: 0.7, ease: 'power2.inOut', clearProps: 'backgroundSize' }, 1.2);
   };
 
   /* Q&A appendix: tables and the licence ramp are built from DECK so they can never drift */
