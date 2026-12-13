@@ -49,7 +49,7 @@ const speakSeconds = text => {
     .replace(/-/g, ' ');
   return (spoken.match(/[A-Za-z']+/g) || []).reduce((t, wd) => t + syllables(wd), 0) / SYLLABLES_PER_SECOND;
 };
-const MAIN_SECONDS = 287;   // 17 slides; the buzzer rings at 300 s
+const MAIN_SECONDS = 285;   // 17 slides; the buzzer rings at 300 s
 const MIN_FONT = 28;
 const DEFAULT_WAIT = 3600; // the slides' last details land about 3.4 s in
 const WAIT = {};
@@ -238,21 +238,6 @@ async function checkInteractions(page, slides) {
     if (await attr('#airSwitch', 'aria-checked') !== 'false') fail('offline', 'M key did not toggle airplane mode');
     await page.click('#airSwitch'); await sleep(500);
     if (await attr('#airSwitch', 'aria-checked') !== 'true') fail('offline', 'click did not toggle airplane mode');
-  }
-
-  if (ids.has('impact') && run('impact')) {
-    await goTo(page, 'impact'); await sleep(5200);
-    if (await attr('#sos', 'data-state') !== 'sent') fail('impact', 'SOS demo did not finish on its own');
-    const b = await page.locator('#sosBtn').boundingBox();
-    if (!b) {
-      fail('impact', '#sosBtn has no bounding box');
-    } else {
-      await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
-      await page.mouse.down(); await sleep(800); await page.mouse.up(); await sleep(700);
-      if (await attr('#sos', 'data-state') !== 'idle') fail('impact', 'a short press did not reset the SOS ring');
-      await page.mouse.down(); await sleep(3400); await page.mouse.up(); await sleep(400);
-      if (await attr('#sos', 'data-state') !== 'sent') fail('impact', 'a full hold did not send');
-    }
   }
 
   const appx = slides.find(s => s.appendix);

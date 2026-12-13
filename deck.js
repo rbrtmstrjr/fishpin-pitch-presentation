@@ -206,6 +206,9 @@
   /* 02 the founder: the photo fades up and settles (the provincial deck's slide 2 entrance) */
   ANIM.founder = (s, t) => t.fromTo($('.fd-photo', s), { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 1.2, ease: 'power2.out', clearProps: 'opacity,transform' }, 0);
 
+  /* 12 impact: each problem photo from slide 3 settles in as its outcome arrives */
+  ANIM.impact = (s, t) => t.fromTo($$('.im-photo img', s), { scale: 1.14 }, { scale: 1, duration: 4, ease: 'power1.out', stagger: 0.5, clearProps: 'transform' }, 0.4);
+
   /* 05 the solution: the three phones lift and settle */
   ANIM.solution = (s, t) => t.fromTo($('.so-phones', s), { scale: 0.94 }, { scale: 1, duration: 1.4, ease: 'power2.out', clearProps: 'transform' }, 0.25);
 

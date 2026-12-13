@@ -204,13 +204,13 @@ html, body { margin: 0; background: var(--navy-deep); }
 
 /* 02 the founder (the provincial deck's slide 2, in today's brand) */
 #founder { --gx: 25%; --gy: 50%; }
-/* the photo fades into the navy itself, so there is no seam where it starts */
-.fd-photo { position: absolute; right: 0; top: 0; width: 1094px; height: 1080px; object-fit: cover;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .45) 190px, #000 420px); mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .45) 190px, #000 420px); }
+/* the photo melts into the navy along an eased curve (no hard stops, so no visible line); the photo itself stays clean */
+.fd-photo { position: absolute; right: 0; top: 0; width: 1160px; height: 1080px; object-fit: cover; object-position: 50% 40%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .06) 60px, rgba(0, 0, 0, .2) 130px, rgba(0, 0, 0, .42) 200px, rgba(0, 0, 0, .66) 270px, rgba(0, 0, 0, .86) 340px, rgba(0, 0, 0, .97) 400px, #000 440px); mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .06) 60px, rgba(0, 0, 0, .2) 130px, rgba(0, 0, 0, .42) 200px, rgba(0, 0, 0, .66) 270px, rgba(0, 0, 0, .86) 340px, rgba(0, 0, 0, .97) 400px, #000 440px); }
 .fd-inset { position: absolute; object-fit: cover; border-radius: 24px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .2), 0 24px 50px rgba(0, 4, 20, .5); }
 .fd-inset.one { left: 850px; top: 585px; width: 250px; height: 340px; }
-.fd-inset.two { left: 1598px; top: 378px; width: 210px; height: 210px; }
-.fd-chip { position: absolute; left: 1032px; top: 395px; width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .25), 0 18px 40px rgba(0, 4, 20, .5); }
+.fd-inset.two { left: 1610px; top: 790px; width: 210px; height: 210px; }
+.fd-chip { position: absolute; left: 884px; top: 420px; width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .25), 0 18px 40px rgba(0, 4, 20, .5); }
 .fd-copy { position: absolute; left: 140px; top: 229px; width: 680px; }
 .fd-pill { display: inline-flex; align-items: center; gap: 12px; padding: 10px 24px; border-radius: 40px; background: rgba(255, 200, 87, .1); border: 2px solid rgba(255, 200, 87, .5);
   font: 600 28px/1 var(--nums); letter-spacing: .12em; text-transform: uppercase; color: var(--amber); }
@@ -230,11 +230,11 @@ html, body { margin: 0; background: var(--navy-deep); }
 .ff-photo { position: absolute; left: 1360px; top: 300px; width: 420px; height: 648px; object-fit: cover; border-radius: 24px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .16), 0 24px 50px rgba(0, 4, 20, .5); }
 .ff-row { --c: #fff; position: relative; height: 150px; box-sizing: border-box; padding-left: 48px; display: grid; grid-template-columns: 372px 2px 1fr; align-items: center; border-radius: 24px; overflow: hidden; }
 /* sea glass (fisherfolk rows, status cards): blue-tinted, blurred, raised */
-.ff-row, .sw-card, .co-card, .al-card { background: linear-gradient(180deg, rgba(70, 140, 255, .24), rgba(30, 80, 180, .08));
+.ff-row, .sw-card, .co-card, .im-card { background: linear-gradient(180deg, rgba(70, 140, 255, .24), rgba(30, 80, 180, .08));
   box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .28), 0 20px 40px rgba(0, 3, 15, .6); }
 .ff-row.amber { --c: var(--amber); } .ff-row.red { --c: var(--bad); }
 /* the bright edge: a 1.5px ring, brightest at the top left */
-.ff-row::before, .sw-card::before, .co-card::before, .al-card::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+.ff-row::before, .sw-card::before, .co-card::before, .im-card::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
   background: linear-gradient(135deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, .16) 50%, rgba(255, 255, 255, .08));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
 .ff-acc { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--c); }
@@ -557,26 +557,20 @@ html, body { margin: 0; background: var(--navy-deep); }
 .co-full { margin-top: 8px; font: 500 28px/1.25 var(--words); color: #B8C8E8; }
 .co-goal { margin-top: 10px; font: 600 32px/1.25 var(--words); color: #fff; }
 
-/* 10 all in one app: every feature at a glance, by the trip, and the three outcomes */
-#allinone { --gx: 50%; --gy: 55%; }
-.al-head { position: absolute; left: 140px; top: 96px; right: 140px; }
-.al-title { margin-top: 12px; font: 800 80px/1.05 var(--words); color: #fff; }
-.al-key { display: flex; gap: 36px; margin-top: 16px; font: 500 28px/1 var(--nums); color: var(--mist-2); }
-.al-key span { display: flex; align-items: center; gap: 12px; }
-.al-key i, .al-card li::before { width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; flex: none; }
-.al-key i.off, .al-card li.off::before { background: var(--amber); }
-.al-key i.on, .al-card li.on::before { border: 3px solid #B8C8E8; }
-.al-grid { position: absolute; left: 140px; top: 330px; width: 1640px; display: grid; grid-template-columns: 1fr 1fr 1.25fr 1.05fr; gap: 24px; align-items: stretch; }
-.al-card { position: relative; box-sizing: border-box; padding: 28px 28px 30px; border-radius: 24px; overflow: hidden; }
-.al-group { display: flex; align-items: center; gap: 12px; font: 800 30px/1.1 var(--words); color: #fff; white-space: nowrap; }
-.al-group [data-icon] { display: grid; place-items: center; width: 52px; height: 52px; padding: 11px; box-sizing: border-box; border-radius: 14px; background: var(--amber); color: var(--navy); flex: none; }
-.al-card ul { margin: 22px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
-.al-card li { display: flex; align-items: flex-start; gap: 14px; font: 600 28px/1.25 var(--words); color: #EAF2FF; }
-.al-card li::before { content: ''; margin-top: 10px; }
-.al-why { position: absolute; left: 140px; right: 140px; top: 840px; display: flex; justify-content: center; align-items: center; gap: 64px; }
-.al-why p { display: flex; align-items: center; gap: 14px; font: 700 34px/1 var(--words); color: #fff; white-space: nowrap; }
-.al-why [data-icon] { width: 34px; height: 34px; color: var(--amber); }
-.al-price { position: absolute; right: 0; top: 138px; padding: 12px 22px; border-radius: 30px; border: 2px solid var(--amber); font: 600 30px/1 var(--nums); color: var(--amber); white-space: nowrap; }
+/* 10 what's the impact: four outcomes, each with how FishPin delivers it */
+#impact { --gx: 50%; --gy: 55%; }
+.im-head { position: absolute; left: 140px; top: 100px; }
+.im-title { margin-top: 14px; font: 800 80px/1.05 var(--words); color: #fff; }
+.im-sub { margin-top: 14px; font-size: 30px; color: var(--mist-2); }
+/* the problem photos from slide 3 come back, each answered by an outcome */
+.im-grid { position: absolute; left: 140px; top: 360px; width: 1640px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.im-card { position: relative; height: 610px; box-sizing: border-box; border-radius: 28px; overflow: hidden; }
+.im-photo { position: relative; height: 300px; overflow: hidden; }
+.im-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.im-ic { position: absolute; left: 28px; top: 256px; display: grid; place-items: center; width: 88px; height: 88px; border-radius: 26px; background: var(--amber); color: var(--navy); box-shadow: 0 12px 28px rgba(0, 4, 20, .5), 0 0 0 6px rgba(12, 29, 69, .9); }
+.im-ic svg { width: 46px; height: 46px; }
+.im-card h3 { margin: 70px 28px 0; font: 800 38px/1.1 var(--words); color: #fff; }
+.im-card p { margin: 14px 28px 0; font: 500 30px/1.35 var(--words); color: var(--mist); }
 
 /* 15 close: the AVP's call to action (AvpNational.tsx CtaSuper) over its last shot, with the AVP's golden grade,
    slow push-in and vignette */
