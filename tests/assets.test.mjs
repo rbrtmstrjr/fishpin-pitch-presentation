@@ -7,7 +7,7 @@ const REQUIRED = [
   'assets/pitch/hero-phones.webp', 'assets/pitch/feature-sea.webp', 'assets/pitch/feature-chart.webp', 'assets/pitch/feature-trip.webp', 'assets/pitch/feature-fish.webp', 'assets/pitch/feature-safe.webp',
   'assets/vendor/gsap/gsap.min.js', 'assets/icons.js',
   'assets/brand/logo/fishpin-horizontal-dark.svg', 'assets/brand/logo/fishpin-horizontal-light.svg',
-  'assets/brand/logo/fishpin-mark-dark.svg',
+  'assets/brand/logo/fishpin-mark-dark.svg', 'assets/brand/logo/fishpin-mark-light.svg',
   'assets/brand/mascots/map.svg', 'assets/brand/mascots/storm_bouya.svg', 'assets/brand/mascots/boat_side.svg',
   'assets/brand/fonts/Poppins_400Regular.ttf', 'assets/brand/fonts/Poppins_500Medium.ttf',
   'assets/brand/fonts/Poppins_600SemiBold.ttf', 'assets/brand/fonts/Poppins_700Bold.ttf',

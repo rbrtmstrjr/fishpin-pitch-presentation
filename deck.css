@@ -639,3 +639,122 @@ html, body { margin: 0; background: var(--navy-deep); }
 .founder-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .founder-list { margin-top: 12px; gap: 18px; font-size: 30px; }
 .appx th.num { color: var(--ink-3); }
+
+/* ---------- the dark / light switch (top right, or D). Fades out while the mouse rests ---------- */
+#themeToggle { position: fixed; top: 14px; right: 18px; z-index: 32; display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; border: 1px solid rgba(234, 242, 255, .18);
+  background: rgba(4, 12, 36, .78); cursor: pointer; font: 600 13px/1 var(--words); transition: opacity .35s ease, top .25s var(--ease); }
+#themeToggle span { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; color: var(--mist-2); }
+#themeToggle span.on { background: var(--amber); color: var(--navy); }
+#themeToggle svg { width: 14px; height: 14px; }
+#themeToggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+#themeToggle.idle { opacity: 0; pointer-events: none; }
+#timer:not(.hidden) ~ #themeToggle { top: 58px; }
+.show-all #themeToggle, .in-speaker-view #themeToggle { display: none; }
+@media print { #themeToggle { display: none !important; } }
+
+/* ---------- the light version (html.light): the same slides on paper ----------
+   Navy carries the words, brand blue the accents, amber only fills (tiles, pills, bars and a highlighter
+   behind the key words of a title, like the close). Every rule mirrors a dark rule with .light in front. */
+html.light {
+  --navy-deep: #EEF4FB; --navy-card: #FFFFFF;
+  --line: rgba(10, 36, 97, .08); --line-strong: rgba(10, 36, 97, .16);
+  --mist: #0a2461; --mist-2: #4B5A78; --mist-3: #7A879F;
+  --blue-on-navy: #147dff; --bad: #DC2626;
+}
+.light #themeToggle { background: rgba(255, 255, 255, .92); border-color: var(--hairline); box-shadow: 0 6px 18px rgba(10, 36, 97, .12); }
+
+/* backdrops: white glow on paper, the same still waves in a pale blue */
+.light .reveal .slides > section.contour { background: radial-gradient(120% 95% at var(--gx, 70%) var(--gy, 40%), #FFFFFF 0%, #E9F0F9 72%); }
+.light .sea .waves path { stroke: rgba(20, 125, 255, .2); opacity: .6; }
+.light .sea .specks { opacity: .3; }
+.light .sea .specks circle { fill: var(--blue); }
+.light .sea::after { background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0) 55%, rgba(196, 213, 236, .4) 100%); }
+.light .ff-glow, .light .so-glow, .light .ft-glow, .light .fs-glow, .light .co-glow, .light .sw-glow { opacity: .35; }
+
+/* words: white becomes navy, pale blue becomes slate */
+.light .cover-title, .light .cover-lede, .light .v-check, .light .pg-title, .light .pg-card h3, .light .fd-title, .light .fd-hi, .light .fd-row,
+.light .ff-title, .light .sw-title, .light .ff-row p, .light .so-title, .light .ft-title, .light .ft-cap, .light .fs-item h3, .light .mk-title,
+.light .ring-lbl.sam, .light .mk-row b, .light .mk-path, .light .cp-title, .light .cp-price b, .light .cp-name b, .light .cp-val, .light .p-big,
+.light .p-price, .light .d-title, .light .air b, .light .d-stat small, .light .d-score .v-mono, .light .d-species .v-mono, .light .d-names span,
+.light .v-title, .light .v-card h3, .light .v-log p, .light .l-title, .light .sw-items li, .light .sw-stats b, .light .sw-time b, .light .b-title,
+.light .b-trial .v-mono, .light .b-life b, .light .b-line, .light .g-towns .town, .light .g-title, .light .g-sessions span, .light .g-where,
+.light .f-total, .light .f-num, .light .co-title, .light .co-top b, .light .co-goal, .light .im-title, .light .im-card h3 { color: var(--navy); }
+.light .ff-row b small, .light .ff-row .v-mono, .light .fs-item p, .light .co-full, .light .im-card p, .light .fd-line, .light .so-line,
+.light .sw-when, .light .sw-asof, .light .sw-line, .light .sw-stats span, .light .sw-time span, .light .sw-time p.next b { color: var(--ink-2); }
+
+/* accents: amber words become brand blue */
+.light .amber, .light .hero-num, .light .v-eyebrow, .light .pg-num, .light .cover-meta li:first-child, .light .ring-lbl.som, .light .mk-tag.som,
+.light .mk-row b.amber, .light .p-big.amber, .light .sw-stats b.amber, .light .sw-amt, .light .sw-time p.done span, .light .d-chap, .light .d-stat b,
+.light .g-towns .town.home, .light .g-demos, .light .cp-row.us .cp-price b, .light .cp-row.us .cp-name b, .light .cp-row.us .cp-val,
+.light .fd-row [data-icon], .light .mk-path [data-icon], .light .air-ic, .light .l-where [data-icon], .light .b-arrow { color: var(--blue); }
+/* ...except the key words of a title, which get the close slide's yellow highlighter */
+.light h2 .amber, .light .b-line .amber { color: var(--navy); padding: 0 .1em; margin: 0 -.06em; border-radius: .1em;
+  background: linear-gradient(var(--amber), var(--amber)) no-repeat 0 64% / 100% 52%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.light .f-legend b.prov, .light .f-legend b.reg, .light .f-legend b.nat, .light .f-legend b.cp { color: var(--navy); }
+
+/* cards: white, a hairline edge and a soft navy shadow in place of the dark glass */
+.light .pg-card { background: #fff; border-color: var(--hairline); box-shadow: 0 10px 28px rgba(10, 36, 97, .08); }
+.light .pg-num i { background: rgba(20, 125, 255, .35); }
+.light .reveal .slides section .pg-card.current-fragment { border-color: var(--amber-warm); box-shadow: 0 0 0 2px var(--amber-warm), 0 18px 44px rgba(255, 167, 75, .3); }
+.light .ff-row, .light .sw-card, .light .co-card, .light .im-card { background: #fff; box-shadow: 0 14px 34px rgba(10, 36, 97, .1); }
+.light .ff-row::before, .light .sw-card::before, .light .co-card::before, .light .im-card::before { background: linear-gradient(135deg, rgba(10, 36, 97, .16), rgba(10, 36, 97, .06)); }
+.light .ff-row { --c: var(--navy); } .light .ff-row.amber { --c: var(--blue); } .light .ff-row.red { --c: var(--bad-light); }
+.light .ff-div { background: var(--hairline); }
+.light .ff-photo, .light .fd-inset { box-shadow: 0 0 0 6px #fff, 0 20px 44px rgba(10, 36, 97, .18); }
+.light .fd-chip { box-shadow: 0 0 0 4px #fff, 0 14px 30px rgba(10, 36, 97, .18); }
+.light .fd-pill { background: rgba(255, 200, 87, .22); border-color: var(--amber); color: var(--navy); }
+.light .fd-pill i { background: var(--amber-warm); }
+.light .fd-line { border-top-color: var(--paper-strong); }
+.light .ft-tag.on { border-color: var(--paper-strong); color: var(--ink-2); }
+.light .ft-shot, .light .fs-shot { border-color: rgba(10, 36, 97, .1); box-shadow: 0 24px 48px rgba(10, 36, 97, .16); }
+.light .fs-item + .fs-item { border-top-color: var(--hairline); }
+.light .v-pill.ghost { background: rgba(10, 36, 97, .05); color: var(--navy); border-color: rgba(10, 36, 97, .16); }
+.light .ring.tam { background: rgba(20, 125, 255, .07); border-color: rgba(20, 125, 255, .35); }
+.light .ring.sam { background: rgba(20, 125, 255, .13); border-color: rgba(20, 125, 255, .6); }
+.light .ring.som { box-shadow: 0 0 18px rgba(255, 167, 75, .7); }
+.light .cp-row:not(.us) { background: #fff; box-shadow: 0 6px 18px rgba(10, 36, 97, .06); }
+.light .cp-row.us { background: rgba(255, 200, 87, .16); }
+.light .cp-track { background: rgba(10, 36, 97, .06); }
+.light .cp-track i { background: var(--paper-strong); }
+.light .cp-track i.range { background: rgba(175, 195, 222, .55); }
+.light .cp-logo { box-shadow: 0 0 0 1.5px rgba(10, 36, 97, .12), 0 8px 20px rgba(10, 36, 97, .12); }
+.light .im-ic { box-shadow: 0 12px 28px rgba(10, 36, 97, .2), 0 0 0 6px #fff; }
+.light .b-pay, .light .sms { box-shadow: 0 0 0 1px var(--hairline), 0 24px 50px rgba(10, 36, 97, .14); }
+.light .g-map .land { fill: #D8E5F5; opacity: 1; }
+.light .g-towns .town i { background: var(--navy); border-color: #fff; box-shadow: 0 0 0 3px var(--navy); }
+.light .g-towns .town.home i { background: var(--amber); border-color: #fff; box-shadow: 0 0 0 3px var(--amber-warm), 0 0 20px rgba(255, 167, 75, .8); }
+.light .f-bar { background: rgba(10, 36, 97, .06); }
+.light .seg.prov, .light .f-legend i.prov { background: var(--paper-strong); }
+.light .f-card { border-color: var(--hairline); box-shadow: 0 10px 28px rgba(10, 36, 97, .08); }
+.light .f-card.hi { border-color: var(--amber-warm); }
+.light .f-ramp i { background: rgba(10, 36, 97, .14); } .light .f-ramp i:last-child { background: var(--amber); }
+.light .cal { box-shadow: 0 0 0 1px var(--hairline), 0 14px 30px rgba(10, 36, 97, .14); }
+
+/* photos and phones: the navy shades become paper, the shadows soften */
+.light .cover-shade { background: linear-gradient(180deg, rgba(238, 244, 251, 0) 60%, rgba(238, 244, 251, .45) 100%),
+  linear-gradient(90deg, rgba(238, 244, 251, .97) 20%, rgba(238, 244, 251, .82) 45%, rgba(238, 244, 251, .25) 68%, rgba(238, 244, 251, 0) 88%); }
+.light .cover-mark, .light .foot-mark { content: url('assets/brand/logo/fishpin-mark-light.svg'); }
+.light .shade-left { background: linear-gradient(90deg, rgba(238, 244, 251, .96) 0%, rgba(238, 244, 251, .86) 38%, rgba(238, 244, 251, .4) 70%, rgba(238, 244, 251, .1) 100%); }
+.light .shade-left.strong { background: linear-gradient(90deg, rgba(238, 244, 251, .97) 0%, rgba(238, 244, 251, .9) 42%, rgba(238, 244, 251, .4) 72%, rgba(238, 244, 251, .08) 100%); }
+.light .shade-top { background: linear-gradient(180deg, rgba(238, 244, 251, .9) 0%, rgba(238, 244, 251, .3) 45%, rgba(238, 244, 251, .6) 100%); }
+.light .p-garmin { filter: drop-shadow(0 30px 40px rgba(10, 36, 97, .3)); }
+.light .d-phone, .light .co-phone, .light .l-fan img { filter: drop-shadow(0 30px 50px rgba(10, 36, 97, .22)); }
+.light .d-phone.back { filter: brightness(.92) drop-shadow(0 30px 50px rgba(10, 36, 97, .22)); }
+.light .fan-l, .light .fan-r { filter: brightness(.92) drop-shadow(0 30px 50px rgba(10, 36, 97, .22)); }
+.light .l-fan .v-pill { box-shadow: 0 12px 30px rgba(10, 36, 97, .2); }
+
+/* the appendix demo and status slides */
+.light .air, .light .d-names span { background: #fff; border-color: var(--hairline); }
+.light .toggle.off { background: rgba(10, 36, 97, .15); }
+.light .v-card { border-color: var(--hairline); box-shadow: 0 10px 28px rgba(10, 36, 97, .08); }
+.light .v-route .home { fill: var(--navy); }
+.light .v-log { background: rgba(10, 36, 97, .04); }
+.light .v-log p { border-bottom-color: var(--hairline); }
+.light .glass { background: rgba(255, 255, 255, .85); border-color: var(--hairline); }
+.light .live { color: var(--ok-light); border-color: rgba(31, 157, 85, .45); background: rgba(31, 157, 85, .1); }
+.light .live i { background: var(--ok-light); box-shadow: none; }
+.light .sw-items { border-top-color: var(--hairline); }
+.light .sw-time { background: var(--hairline); }
+.light .sw-time p::before { border-color: var(--paper-strong); background: #fff; }
+.light .sw-time p.done::before { border-color: var(--amber); background: var(--amber); }
+.light .sw-time p.now::before { border-color: var(--navy); }

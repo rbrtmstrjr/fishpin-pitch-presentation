@@ -314,7 +314,7 @@
   let lastMain = null;
   function onSlide(slide) {
     const appx = slide.hasAttribute('data-appendix');
-    const bg = appx ? '#EEF4FB' : '#061233';
+    const bg = appx ? 'var(--paper)' : 'var(--navy-deep)';   // --navy-deep turns to paper in the light version
     document.documentElement.style.background = bg;
     document.body.style.background = bg;
     document.body.classList.toggle('on-appx', appx);
@@ -379,6 +379,35 @@
     if (item) { e.preventDefault(); e.stopPropagation(); item.click(); }
   }, true);
 
+  /* ---------- dark or light version: the switch at top right, or D. The head script applied the
+     remembered choice before first paint; this keeps the switch in step and remembers new choices.
+     The switch fades out while the mouse rests, so it never sits on a shared screen. ---------- */
+  const THEME_KEY = 'fishpin-theme';
+  const themeBtn = $('#themeToggle');
+  const isLight = () => document.documentElement.classList.contains('light');
+  function setTheme(light, remember) {
+    document.documentElement.classList.toggle('light', light);
+    $$('[data-theme]', themeBtn).forEach(s => s.classList.toggle('on', (s.dataset.theme === 'light') === light));
+    themeBtn.setAttribute('aria-pressed', String(light));
+    themeBtn.setAttribute('aria-label', light ? 'Switch to the dark version' : 'Switch to the light version');
+    if (remember) { try { localStorage.setItem(THEME_KEY, light ? 'light' : 'dark'); } catch (e) { /* private mode: this session only */ } }
+  }
+  const toggleTheme = () => setTheme(!isLight(), true);
+  setTheme(isLight(), false);
+  themeBtn.addEventListener('click', toggleTheme);
+  // the speaker view's previews are other windows of this deck: follow the switch there too
+  window.addEventListener('storage', e => { if (e.key === THEME_KEY) setTheme(e.newValue === 'light', false); });
+  if (/receiver/i.test(location.search)) document.documentElement.classList.add('in-speaker-view');
+  let themeIdle;
+  const wakeTheme = () => {
+    themeBtn.classList.remove('idle');
+    clearTimeout(themeIdle);
+    themeIdle = setTimeout(() => { if (!themeBtn.matches(':hover')) themeBtn.classList.add('idle'); }, 2500);
+  };
+  document.addEventListener('mousemove', wakeTheme);
+  themeBtn.addEventListener('mouseleave', wakeTheme);
+  wakeTheme();
+
   /* ---------- ?check=1: data self-check banner for Robert ---------- */
   function runCheck() {
     if (!isCheck) return;
@@ -410,12 +439,12 @@
     transition: 'fade', transitionSpeed: 'fast', backgroundTransition: 'none',
     pdfMaxPagesPerSlide: 1, pdfSeparateFragments: false,
     keyboardCondition: e => {
-      if (isOpen(qmenu) || isOpen(help)) return [8, 27, 72, 81].includes(e.keyCode);
+      if (isOpen(qmenu) || isOpen(help)) return [8, 27, 68, 72, 81].includes(e.keyCode);
       const cur = Reveal.getCurrentSlide();
       return !(cur && cur.id === 'close' && NEXT_KEYS.has(e.keyCode));
     },
     keyboard: {
-      8: goBack, 27: goBack, 72: toggleHelp, 81: toggleQ, 82: resetTimer, 84: toggleTimer,
+      8: goBack, 27: goBack, 68: toggleTheme, 72: toggleHelp, 81: toggleQ, 82: resetTimer, 84: toggleTimer,
       35: () => {},
       77: () => { if (ACTIONS.airplane) ACTIONS.airplane(); },
     },

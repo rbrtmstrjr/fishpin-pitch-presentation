@@ -7,6 +7,8 @@
 <link rel="icon" href="assets/brand/logo/fishpin-mark-dark.svg">
 <link rel="stylesheet" href="assets/vendor/reveal/reveal.css">
 <link rel="stylesheet" href="deck.css">
+<!-- light or dark version: ?theme=light|dark wins, else the last choice in this browser (set before first paint, so no flash) -->
+<script>try { var t = new URLSearchParams(location.search).get('theme') || localStorage.getItem('fishpin-theme'); if (t === 'light') document.documentElement.classList.add('light'); } catch (e) {}</script>
 </head>
 <body>
 <div class="reveal"><div class="slides">
@@ -737,6 +739,7 @@
 <div id="deckFooter" aria-hidden="true"><img class="foot-mark" src="assets/brand/logo/fishpin-mark-dark.svg" alt=""><span id="slideCounter" class="mono"></span></div>
 <div id="progress" aria-hidden="true"><i id="progressFill"></i></div>
 <div id="timer" class="hidden" aria-hidden="true"><span id="timerLabel" class="mono">0:00</span><span class="timer-track"><i id="timerFill"></i></span></div>
+<button id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to the light version" title="Dark or light version (D)"><span data-theme="dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</span><span data-theme="light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>Light</span></button>
 <div id="qmenu" aria-hidden="true"><div class="q-panel">
   <p class="q-eyebrow mono">Q&amp;A backup</p>
   <h2 class="q-title">Jump to an answer</h2>
@@ -753,6 +756,7 @@
     <dt>T / R</dt><dd>Show timer / restart timer</dd>
     <dt>S</dt><dd>Speaker view: the Taglish script, timer and next slide</dd>
     <dt>M</dt><dd>Airplane mode demo</dd>
+    <dt>D</dt><dd>Dark or light version (also the switch at top right)</dd>
     <dt>B</dt><dd>Black screen</dd>
     <dt>H</dt><dd>This help</dd>
   </dl>
