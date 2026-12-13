@@ -137,7 +137,7 @@ html, body { margin: 0; background: var(--navy-deep); }
 .sea svg { position: absolute; left: 0; top: 0; display: block; overflow: visible; }
 /* still on purpose: a sea that drifts forever makes every frame differ, which Zoom must re-encode nonstop.
    The field is 2880 x 1620, so --gx / --gy give each slide its own stretch of sea floor */
-.sea .contours { position: absolute; inset: 0; display: block; opacity: .24;
+.sea .contours { position: absolute; inset: 0; display: block; opacity: .13;
   background: url('assets/pitch/contour-field.svg') var(--gx, 70%) var(--gy, 40%) / 2880px 1620px no-repeat; }
 .sea .specks { width: 1920px; height: 1080px; }
 .sea .specks circle { fill: var(--mist); }
@@ -664,7 +664,7 @@ html.light {
 
 /* backdrops: white glow on paper, the same depth contours in a pale blue */
 .light .reveal .slides > section.contour { background: radial-gradient(120% 95% at var(--gx, 70%) var(--gy, 40%), #FFFFFF 0%, #E9F0F9 72%); }
-.light .sea .contours { background-image: url('assets/pitch/contour-field-light.svg'); opacity: .16; }
+.light .sea .contours { background-image: url('assets/pitch/contour-field-light.svg'); opacity: .09; }
 .light .sea .specks { opacity: .3; }
 .light .sea .specks circle { fill: var(--blue); }
 .light .sea::after { background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0) 55%, rgba(196, 213, 236, .4) 100%); }

@@ -21,7 +21,7 @@ sys.setrecursionlimit(20000)               # rdp() recurses along long smooth li
 
 W, H = 2880, 1620          # field size in slide pixels
 STEP = 6                   # grid spacing for marching squares
-LEVELS = 20                # contour lines between the 3rd and 97th percentile
+LEVELS = 12                # contour lines between the 3rd and 97th percentile (fewer = calmer)
 SEED = 20261211            # the national pitch date
 MIN_LEN = 60               # drop crumbs shorter than this (px)
 TOLERANCE = 0.7            # Ramer-Douglas-Peucker simplification (px)
