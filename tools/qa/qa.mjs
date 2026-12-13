@@ -49,7 +49,7 @@ const speakSeconds = text => {
     .replace(/-/g, ' ');
   return (spoken.match(/[A-Za-z']+/g) || []).reduce((t, wd) => t + syllables(wd), 0) / SYLLABLES_PER_SECOND;
 };
-const MAIN_SECONDS = 280;
+const MAIN_SECONDS = 287;   // 17 slides; the buzzer rings at 300 s
 const MIN_FONT = 28;
 const DEFAULT_WAIT = 3600; // the slides' last details land about 3.4 s in
 const WAIT = {};
@@ -217,7 +217,7 @@ async function checkSlidesInner(page, ready) {
   }
   if (!only) {
     const total = mains.reduce((t, s) => t + s.time, 0);
-    if (mains.length !== 16) fail('deck shape', `expected 16 main slides (the national rules allow 17), found ${mains.length}`);
+    if (mains.length !== 17) fail('deck shape', `expected 17 main slides (the national rules allow no more than 17), found ${mains.length}`);
     if (total !== MAIN_SECONDS) fail('timing', `main slides add up to ${total}s; expected ${MAIN_SECONDS}s`);
     if (spokenTotal > MAIN_SECONDS) fail('timing', `the speaker notes take about ${Math.round(spokenTotal)}s to say; the plan is ${MAIN_SECONDS}s`);
     console.log(`speaker notes: about ${Math.floor(spokenTotal / 60)}:${String(Math.round(spokenTotal % 60)).padStart(2, '0')} of speaking, slides planned at ${MAIN_SECONDS}s, buzzer at 300s`);
