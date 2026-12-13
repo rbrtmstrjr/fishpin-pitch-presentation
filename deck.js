@@ -1,5 +1,5 @@
 /* FishPin national pitch: presentation engine.
-   Scripts load in this order: reveal.js, gsap, assets/icons.js, deck-data.js, deck.js.
+   Scripts load in this order: reveal.js, notes.js, gsap, assets/icons.js, deck-data.js, deck.js.
    On load: slide code builds data-driven markup (RENDER) -> icons are inlined -> every
    [data-k] element is filled from DECK -> Reveal starts -> each slide's entrance and
    signature motion (ANIM) run when it is shown.
@@ -419,6 +419,7 @@
       35: () => {},
       77: () => { if (ACTIONS.airplane) ACTIONS.airplane(); },
     },
+    plugins: [RevealNotes],
   }).then(() => {
     onSlide(Reveal.getCurrentSlide());
     window.__deckReady = true;

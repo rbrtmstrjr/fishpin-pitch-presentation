@@ -3,12 +3,13 @@
 // (the venue may have no internet), steps through every slide, and fails on: runtime
 // errors, blocked requests, elements outside the 1920x1080 frame, text under 28px on
 // main slides, unfilled numbers, broken images, text still hidden after the entrance,
-// wrong counters, speaker notes (the national deck has none), slide-specific facts, and
+// wrong counters, speaker notes missing or longer than their slide's time, slide-specific facts, and
 // broken interactions (Q menu, Esc return, clicker guard, timer).
 //
 // Usage (from the deck root):
 //   node tools/qa/qa.mjs                  full check; screenshots + rendered.txt in tools/qa/out/
 //   node tools/qa/qa.mjs --only=cover     only these slide ids (comma separated)
+//   node tools/qa/qa.mjs --notes          also open the speaker view (S)
 //   node tools/qa/qa.mjs --viewports      also check 16:10 and 4:3 letterboxing
 //   node tools/qa/qa.mjs --export         also write exports/png/*.png and exports/FishPin-Pitch.pdf
 import { chromium } from 'playwright-core';
@@ -24,7 +25,30 @@ const argv = process.argv.slice(2);
 const has = name => argv.includes(`--${name}`);
 const only = argv.find(a => a.startsWith('--only='))?.slice('--only='.length).split(',') ?? null;
 
-const WORDS_PER_MINUTE = 140;
+// Speaker notes are Taglish and timed by syllables (numbers are said in English), at a clear pitching pace
+const SYLLABLES_PER_SECOND = 4.4;
+const ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
+const TENS = 'twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
+const numWords = n => n < 20 ? ONES[n] : n < 100 ? TENS[Math.floor(n / 10) - 2] + (n % 10 ? ' ' + ONES[n % 10] : '')
+  : n < 1000 ? ONES[Math.floor(n / 100)] + ' hundred' + (n % 100 ? ' ' + numWords(n % 100) : '')
+  : n < 1e6 ? numWords(Math.floor(n / 1000)) + ' thousand' + (n % 1000 ? ' ' + numWords(n % 1000) : '')
+  : numWords(Math.floor(n / 1e6)) + ' million' + (n % 1e6 ? ' ' + numWords(n % 1e6) : '');
+const ACRONYMS_AS_WORDS = new Set(['SAM', 'BFAR', 'SOS', 'MIMAROPA', 'NAMRIA']);
+const syllables = word => {
+  const w = word.toLowerCase();
+  if (!/[a-z]/.test(w)) return 0;
+  if (word === word.toUpperCase() && word.length <= 4 && !ACRONYMS_AS_WORDS.has(word)) return w.length + (w.match(/w/g) || []).length;
+  let n = (w.match(/[aeiouy]+/g) || []).length;
+  if (w.endsWith('e') && n > 1 && !/(le|ee)$/.test(w)) n -= 1;
+  return Math.max(1, n);
+};
+const speakSeconds = text => {
+  const spoken = text.replace(/\(click\)/g, ' ')
+    .replace(/(\d+)\.(\d+)/g, (_, a, b) => numWords(Number(a)) + ' point ' + [...b].map(d => ONES[Number(d)]).join(' '))
+    .replace(/\d[\d,]*/g, m => numWords(Number(m.replace(/,/g, ''))))
+    .replace(/-/g, ' ');
+  return (spoken.match(/[A-Za-z']+/g) || []).reduce((t, wd) => t + syllables(wd), 0) / SYLLABLES_PER_SECOND;
+};
 const MAIN_SECONDS = 280;
 const MIN_FONT = 28;
 const DEFAULT_WAIT = 3600; // the slides' last details land about 3.4 s in
@@ -149,6 +173,7 @@ async function checkSlidesInner(page, ready) {
   rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
   let rendered = '';
+  let spokenTotal = 0;
   for (const s of slides) {
     if (!run(s.id)) continue;
     await goTo(page, s.id);
@@ -165,13 +190,17 @@ async function checkSlidesInner(page, ready) {
     if (r.unbound.length) fail(where, `unfilled data: ${r.unbound.join(', ')}`);
     if (r.broken.length) fail(where, `broken images: ${r.broken.join(', ')}`);
     if (r.hidden.length) fail(where, `still hidden after ${wait}ms: ${r.hidden.join(', ')}`);
-    if (r.notes) fail(where, 'has speaker notes; the national deck has none (Robert presents from memory, with the timer)');
     if (s.appendix) {
       if (!r.counter.startsWith('Q&A')) fail(where, `counter shows "${r.counter}", expected Q&A`);
     } else {
       const want = `${pad(mains.findIndex(m => m.id === s.id) + 1)} / ${pad(mains.length)}`;
       if (r.counter !== want) fail(where, `counter shows "${r.counter}", expected "${want}"`);
       if (!s.time) fail(where, 'main slide has no data-time');
+      if (!r.notes) fail(where, 'speaker notes missing');
+      else {
+        const sec = speakSeconds(r.notes); spokenTotal += sec;
+        if (sec > s.time) fail(where, `speaker notes take about ${sec.toFixed(1)}s to say; the slide has ${s.time}s`);
+      }
     }
     if (CHECKS[s.id]) {
       const msg = await page.evaluate(`(${CHECKS[s.id]})()`);
@@ -179,12 +208,14 @@ async function checkSlidesInner(page, ready) {
     }
 
     await page.screenshot({ path: join(OUT, `${pad(s.i + 1)}-${s.id}.png`) });
-    rendered += `=== ${s.id} [${s.appendix ? 'appendix' : 'main'}] ===\n${r.text}\n\n`;
+    rendered += `=== ${s.id} [${s.appendix ? 'appendix' : 'main'}] ===\n${r.text}\n--- notes ---\n${r.notes}\n\n`;
   }
   if (!only) {
     const total = mains.reduce((t, s) => t + s.time, 0);
     if (mains.length !== 16) fail('deck shape', `expected 16 main slides (the national rules allow 17), found ${mains.length}`);
     if (total !== MAIN_SECONDS) fail('timing', `main slides add up to ${total}s; expected ${MAIN_SECONDS}s`);
+    if (spokenTotal > MAIN_SECONDS) fail('timing', `the speaker notes take about ${Math.round(spokenTotal)}s to say; the plan is ${MAIN_SECONDS}s`);
+    console.log(`speaker notes: about ${Math.floor(spokenTotal / 60)}:${String(Math.round(spokenTotal % 60)).padStart(2, '0')} of speaking, slides planned at ${MAIN_SECONDS}s, buzzer at 300s`);
   }
   writeFileSync(join(OUT, 'rendered.txt'), rendered, 'utf8');
   await phase('interactions', () => checkInteractions(page, slides));
@@ -309,6 +340,21 @@ async function checkViewports() {
   }
 }
 
+async function checkSpeakerView() {
+  const { context, page, errors } = await open();
+  try {
+    const [popup] = await Promise.all([context.waitForEvent('page', { timeout: 6000 }), page.keyboard.press('s')]);
+    await sleep(3000);
+    const text = await popup.evaluate(() => document.body.innerText);
+    if (!/notes/i.test(text)) warn('speaker view', 'opened but shows no notes panel');
+    await popup.close();
+  } catch (e) {
+    warn('speaker view', `did not open over file:// (${e.message.split('\n')[0]}). Use the Vercel link or "python -m http.server" for speaker view.`);
+  }
+  errors.forEach(e => fail('speaker view runtime', e));
+  await context.close();
+}
+
 async function exportBackups(slides) {
   rmSync(EXPORTS, { recursive: true, force: true });
   mkdirSync(join(EXPORTS, 'png'), { recursive: true });
@@ -351,6 +397,7 @@ try {
   if (slides.length) {
     await phase('static', checkStatic);
     if (has('viewports')) await phase('viewports', checkViewports);
+    if (has('notes')) await phase('speaker view', checkSpeakerView);
     if (has('export')) await phase('export', () => exportBackups(slides));
   }
 } finally {
