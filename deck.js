@@ -13,8 +13,14 @@
   const isPrint = /print-pdf/i.test(location.search);
   const isStatic = query.get('static') === '1';
   const isCheck = query.get('check') === '1';
-  const still = isPrint || isStatic || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // the speaker view's two previews are whole copies of the deck: show them as still frames (no video, no motion)
+  const isReceiver = /receiver/i.test(location.search);
+  const still = isPrint || isStatic || isReceiver || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (still) document.documentElement.classList.add('still');
+  // ?zoom=1, for presenting over Zoom: the cover and closing videos stay on their still frame, so Zoom only
+  // has to send a new picture when a slide changes (looping full-screen video made the shared screen lag)
+  const calm = still || query.get('zoom') === '1';
+  if (calm) document.documentElement.classList.add('calm');
   if (isPrint || isStatic) document.documentElement.classList.add('show-all');
 
   /* Headless print jobs can starve requestAnimationFrame, and Reveal's PDF layout waits on it.
@@ -141,7 +147,7 @@
      (Reveal plays it via data-autoplay and pauses it on leave); still mode
      keeps it paused on its poster so print and static screenshots match the Figma frame. */
   RENDER.push(function coverVideo() {
-    if (!still) return;
+    if (!calm) return;
     $$('video[data-autoplay]').forEach(v => v.removeAttribute('data-autoplay'));
   });
   ANIM.cover = (s, t) => {

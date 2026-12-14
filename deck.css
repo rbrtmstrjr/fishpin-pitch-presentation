@@ -578,6 +578,8 @@ html, body { margin: 0; background: var(--navy-deep); }
 @keyframes ctaPush { from { transform: scale(1); } to { transform: scale(1.06); } }
 /* the two video push-ins only run while their slide is on screen (Reveal keeps neighbours in the page) */
 .reveal .slides > section:not(.present) .cover-video, .reveal .slides > section:not(.present) .cta-video { animation-play-state: paused; }
+/* ?zoom=1 and the speaker view's previews: the videos rest on their still frame */
+.calm .cover-video, .calm .cta-video { animation: none; }
 .cta-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 50%, rgba(2, 6, 20, .35) 100%); }
 .cta-copy { position: absolute; left: 0; right: 0; top: 170px; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .cta-line { margin-top: 0; font: 800 84px/1.12 var(--words); color: var(--navy); }
