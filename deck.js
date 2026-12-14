@@ -179,16 +179,15 @@
     }
   });
 
-  /* 17 competitors: five-year cost to the fisherman; the alternatives grow long, FishPin arrives last and tiny */
+  /* 17 competitors: what each costs the fisherman, FishPin last */
   RENDER.push(function competitorBars() {
-    // each product at the price a fisherman sees: per month for the subscriptions (their published yearly
-    // price / 12, billed yearly), one-time for the plotter and FishPin
+    // each product at its published price: a year for the subscriptions, one-time for the plotter and FishPin
     const box = $('#cpBars');
     if (!box) return;
     const peso = v => '\u20B1' + nf(v);
     const rows = DECK.competitors.map(c => c.min
       ? { name: c.name, logo: c.logo, sub: c.builtFor, val: `${peso(c.min)}–${nf(c.max)}`, unit: 'one-time, hardware' }
-      : { name: c.name, logo: c.logo, sub: c.builtFor, val: peso(Math.round(c.perYear / 12)), unit: `a month, billed yearly (${peso(c.perYear)})` });
+      : { name: c.name, logo: c.logo, sub: c.builtFor, val: peso(c.perYear), unit: 'a year, subscription' });
     rows.push({ us: true, name: 'FishPin', logo: 'assets/pitch/play-icon.png', sub: 'Filipino municipal fishermen', val: peso(DECK.price), unit: `one-time, after a ${DECK.trialDays}-day free trial` });
     box.innerHTML = rows.map((r, i) => `<div class="cp-row${r.us ? ' us' : ''}" data-rise data-at="${(0.4 + i * 0.35).toFixed(2)}"><div class="cp-who"><img class="cp-logo" src="${r.logo}" alt="${r.name} logo"><p class="cp-name"><b>${r.name}</b><span>${r.sub}</span></p></div><p class="cp-price"><b class="num">${r.val}</b><span>${r.unit}</span></p></div>`).join('');
   });
