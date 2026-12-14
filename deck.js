@@ -149,6 +149,9 @@
   RENDER.push(function coverVideo() {
     if (!calm) return;
     $$('video[data-autoplay]').forEach(v => v.removeAttribute('data-autoplay'));
+    // the still cover is the fisherman at the stern checking FishPin on his phone, not the face close-up
+    const cover = $('.cover-video');
+    if (cover) cover.poster = 'assets/video/cover-phone.jpg';
   });
   ANIM.cover = (s, t) => {
     t.fromTo($('.cover-media', s), { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: 2.4, ease: 'power2.out', clearProps: 'opacity,transform' }, 0);
